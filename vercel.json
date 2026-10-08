@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "astro"
+    },
+    "studio": {
+      "root": "studio",
+      "framework": "sanity",
+      "rewrites": [
+        { "source": "/studio/(.*)", "destination": "/$1" },
+        { "source": "/studio", "destination": "/" }
+      ]
+    }
+  },
+  "rewrites": [
+    { "source": "/studio", "destination": { "service": "studio" } },
+    { "source": "/studio/(.*)", "destination": { "service": "studio" } },
+    { "source": "/(.*)", "destination": { "service": "app" } }
+  ]
+}

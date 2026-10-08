@@ -8,6 +8,7 @@ const singletons = ['siteSettings']
 export default defineConfig({
   name: 'default',
   title: 'Spiderflow',
+  basePath: '/studio',
   projectId: 'uy2hfe7w',
   dataset: 'production',
   plugins: [
