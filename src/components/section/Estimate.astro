@@ -8,7 +8,7 @@ import Button from "@/components/Button.astro";
 import SpiderWeb from "@/components/media/SpiderWeb.astro";
 import Form from "@/components/form/Form.astro";
 import Input from "@/components/form/Input.astro";
-import Select from "@/components/form/Select.astro";
+import SelectCustom from "@/components/form/SelectCustom.astro";
 import { getSiteSettings } from "@/utils/sanity.ts";
 
 interface Props {
@@ -66,18 +66,12 @@ const budgets = ["$2k - $5k", "$5k - $10k", "$10k - $20k", "$20k +"];
         errorMessage="Oops! Something went wrong while submitting the form."
       >
         <div class="form_2col">
-          <Select
+          <SelectCustom
             label="Project type"
             name="Project-Type"
-            variant="list"
             options={projectTypes}
           />
-          <Select
-            label="Budget"
-            name="Budget"
-            variant="list"
-            options={budgets}
-          />
+          <SelectCustom label="Budget" name="Budget" options={budgets} />
         </div>
         <Input
           label="Figma / Loom / Project link"
