@@ -1,0 +1,32 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import ProjectHero from "@/components/section/ProjectHero.astro";
+import ProjectInfo from "@/components/section/ProjectInfo.astro";
+import ProjectVisual from "@/components/section/ProjectVisual.astro";
+import Projects from "@/components/section/Projects.astro";
+import {
+  getMoreProjects,
+  getProject,
+  getProjectSlugs,
+} from "@/utils/sanity.ts";
+
+export async function getStaticPaths() {
+  const slugs = await getProjectSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const project = await getProject(slug!);
+if (!project) return Astro.redirect("/404");
+const more = await getMoreProjects(project.slug);
+---
+
+<Layout
+  title={project.title}
+  description={project.seoDescription ?? project.summary}
+>
+  <ProjectHero project={project} />
+  <ProjectInfo project={project} />
+  <ProjectVisual project={project} />
+  <Projects projects={more} variant="project" />
+</Layout>

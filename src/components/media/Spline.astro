@@ -1,0 +1,77 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Published Spline scene (`.splinecode`) URL. */
+  url: string;
+  /** Load straight away instead of when scrolled near. */
+  eager?: boolean;
+}
+
+const {
+  render = true,
+  url,
+  eager = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{
+  render && (
+    <div
+      class:list={["spline", className]}
+      data-spline-url={url}
+      aria-hidden="true"
+      {...rest}
+    >
+      <canvas />
+    </div>
+  )
+}
+
+<script>
+  const scenes = document.querySelectorAll<HTMLElement>("[data-spline-url]");
+
+  if (scenes.length) {
+    const load = async (el: HTMLElement) => {
+      const canvas = el.querySelector("canvas");
+      const url = el.dataset.splineUrl;
+      if (!canvas || !url || el.dataset.splineLoaded) return;
+      el.dataset.splineLoaded = "true";
+      const { Application } = await import("@splinetool/runtime");
+      const app = new Application(canvas);
+      await app.load(url);
+      el.dispatchEvent(new CustomEvent("spline-load", { detail: app }));
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          load(entry.target as HTMLElement);
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+
+    scenes.forEach((el) => {
+      if (getComputedStyle(el).display === "none") return;
+      if (el.hasAttribute("data-spline-eager")) load(el);
+      else observer.observe(el);
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .spline canvas {
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+  }
+</style>

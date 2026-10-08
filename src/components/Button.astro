@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/media/Icon.astro";
 import arrow from "@/assets/icons/arrow-full.svg";
 import close from "@/assets/icons/close.svg";
+import arrowRight from "@/assets/icons/arrow-right.svg";
 import play from "@/assets/icons/play.svg";
 import pause from "@/assets/icons/pause.svg";
 import { slotContent } from "@/utils/slots.ts";
@@ -33,6 +34,8 @@ type Kind =
       variant?: "main";
       /** Visual emphasis. */
       emphasis?: Emphasis;
+      /** Icon after the label. */
+      icon?: "arrow" | "arrow-up-right";
       label?: never;
       pressed?: never;
       direction?: never;
@@ -41,6 +44,7 @@ type Kind =
       variant: "link";
       /** A link carries no weight of its own: it is already the quietest. */
       emphasis?: never;
+      icon?: never;
       label?: never;
       pressed?: never;
       direction?: never;
@@ -83,6 +87,7 @@ type AllProps = HTMLAttributes<"button"> &
     render?: boolean;
     variant?: "main" | "link" | "play" | "close" | "arrow";
     emphasis?: Emphasis;
+    icon?: "arrow" | "arrow-up-right";
     label?: string;
     pressed?: boolean;
     direction?: "forward" | "back";
@@ -95,6 +100,7 @@ const {
   render = true,
   variant = "main",
   emphasis = "primary",
+  icon,
   label,
   pressed = false,
   direction = "forward",
@@ -143,6 +149,13 @@ const named = {
           <Fragment set:html={content} />
         </span>
       )}
+      {isWritten && icon && (
+        <Icon
+          class:list={["button_icon", icon === "arrow-up-right" && "up-right"]}
+          src={arrowRight}
+          variant="small"
+        />
+      )}
       {variant === "play" && (
         <Fragment>
           <Icon class="button_mark button_play" src={play} variant="small" />
@@ -165,19 +178,23 @@ const named = {
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      gap: 0.5em;
-      padding: 0.75em 1.5em;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
       background-color: var(--button-background);
       color: var(--button-text);
       border: var(--border-width) solid var(--button-border);
-      border-radius: 0.5em;
-      line-height: 1.2;
+      font-weight: var(--primary-semibold);
+      line-height: 1.3;
+      white-space: nowrap;
       text-decoration: none;
       text-align: center;
-      transition:
-        background-color var(--hover-duration) var(--hover-ease),
-        color var(--hover-duration) var(--hover-ease),
-        border-color var(--hover-duration) var(--hover-ease);
+      transition-property: background-color, color, border-color;
+      transition-duration: 0.3s;
+      transition-timing-function: var(--hover-ease);
+      @media (width < 62rem) {
+        padding: 0.625rem 1.125rem;
+        font-size: 0.875rem;
+      }
       @media (hover: hover) {
         &:hover:not(:disabled) {
           background-color: var(--button-background-hover);
@@ -228,6 +245,17 @@ const named = {
         gap: 0;
         padding: 0.75em;
         border-radius: var(--radius-round);
+      }
+      &.is-icon {
+        gap: 1rem;
+      }
+      .button_icon {
+        width: 1rem;
+        flex: none;
+      }
+      .button_icon.up-right {
+        margin-bottom: 0.125rem;
+        rotate: -45deg;
       }
       &.back .button_mark {
         rotate: 180deg;

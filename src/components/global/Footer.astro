@@ -1,7 +1,8 @@
 ---
-import Icon from "@/components/media/Icon.astro";
-import logo from "@/assets/logo/logo.svg";
-import { SITE_NAME } from "@/consts.ts";
+import Img from "@/components/media/Img.astro";
+import Spline from "@/components/media/Spline.astro";
+import Estimate from "@/components/section/Estimate.astro";
+import { getSiteSettings, imageSrc } from "@/utils/sanity.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -9,116 +10,443 @@ interface Props {
 }
 
 const { render = true } = Astro.props;
+const settings = await getSiteSettings();
+
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: settings.bookCallUrl, label: "Contact", external: true },
+];
+const addressLines = (settings.address ?? "").split("\n");
 ---
 
 {
   render && (
-    <footer class="footer_wrap">
-      <div class="footer_inner">
-        <div class="footer_top">
-          <a class="footer_logo" href="/" aria-label={SITE_NAME}>
-            <Icon src={logo} variant="full-width" />
-          </a>
-          <nav aria-label="Footer">
-            <ul class="footer_links">
-              <li>
-                <a class="footer_link" href="/">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a class="footer_link" href="/example-components">
-                  Example Components
-                </a>
-              </li>
-            </ul>
-          </nav>
+    <div class="footer_wrap">
+      <Estimate />
+      <footer class="section_footer">
+        <div class="container footer_container">
+          <div class="footer_component">
+            <div class="footer_block">
+              <div class="footer_content">
+                <nav class="footer_links_wrapper" aria-label="Footer">
+                  {links.map((link) => (
+                    <a
+                      class="footer_link"
+                      href={link.href}
+                      aria-current={link.href === path ? "page" : undefined}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener" : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </nav>
+                <div class="footer_social_wrapper">
+                  <div class="footer_social_label">Follow us on</div>
+                  <div class="footer_social_list">
+                    {settings.socialLinks?.map((link) => (
+                      <a
+                        class="footer_social_link"
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={link.platform}
+                      >
+                        <Img
+                          class="footer_social_icon"
+                          src={imageSrc(link.icon)}
+                          width={link.icon.width}
+                          height={link.icon.height}
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <div class="footer_address_wrapper">
+                  <div class="footer_address_label">Corporate Address:</div>
+                  <p class="footer_address text-style-main">
+                    {addressLines.map((line, i) => (
+                      <Fragment>
+                        {i > 0 && <br />}
+                        {line}
+                      </Fragment>
+                    ))}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="footer_bottom">
-          <p class="footer_copyright text-style-small">
-            &copy; <span id="year">{new Date().getFullYear()}</span>&#160;
-            {SITE_NAME}
-          </p>
+        <div class="footer_gradient" />
+        <Spline
+          class="footer_spline_block hide-mobile-landscape"
+          url={settings.footerSplineUrl ?? ""}
+        />
+        <Img
+          class="footer_spline_image"
+          src={imageSrc(settings.footerBackground, 2600)}
+          width={settings.footerBackground.width}
+          height={settings.footerBackground.height}
+          loading="lazy"
+        />
+        <div class="footer_legal_wrapper">
+          <div class="footer_legal_content">
+            <Img
+              class="footer_legal_icon"
+              src={imageSrc(settings.logoIcon)}
+              width={settings.logoIcon.width}
+              height={settings.logoIcon.height}
+            />
+            <div>
+              © <span class="copyright-year">{new Date().getFullYear()}</span>{" "}
+              {settings.siteName}. All rights reserved.
+            </div>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
   )
 }
 
 <script>
-  const year = document.querySelector<HTMLSpanElement>("#year");
-
-  if (year) {
-    year.textContent = new Date().getFullYear().toString();
-  }
+  const year = document.querySelector<HTMLElement>(".copyright-year");
+  if (year) year.textContent = String(new Date().getFullYear());
 </script>
 
 <style is:global>
   @layer components {
     .footer_wrap {
+      z-index: 6;
+      grid-column-gap: 2rem;
+      grid-row-gap: 2rem;
+      flex-flow: column;
       display: flex;
+    }
+    .footer_block {
+      z-index: 6;
+      flex-flow: column;
       justify-content: center;
-      padding-block: var(--section-space-small);
-      padding-inline: var(--site-margin);
-      background-color: var(--background);
-      color: var(--text);
-      border-top: var(--border-width) solid var(--border);
+      align-items: center;
+      display: flex;
     }
-
-    .footer_inner {
+    .footer_content {
+      z-index: 4;
+      grid-column-gap: 3rem;
+      grid-row-gap: 3rem;
+      flex-flow: wrap;
+      justify-content: flex-start;
+      align-items: center;
       width: 100%;
-      max-width: var(--max-width-main);
+      max-width: 20rem;
+      margin-left: auto;
       display: flex;
-      flex-direction: column;
-      gap: var(--space-6);
+      position: relative;
     }
-
-    .footer_top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+    .footer_links_wrapper {
+      grid-column-gap: 1.5rem;
+      grid-row-gap: 1.5rem;
+      pointer-events: auto;
+      flex-flow: row;
       justify-content: space-between;
-      gap: var(--space-4) var(--space-6);
-    }
-
-    .footer_logo {
-      display: block;
-      width: 7.5rem;
-      max-width: 100%;
-      transition: opacity var(--hover-duration) var(--hover-ease);
-      @media (hover: hover) {
-        &:hover {
-          opacity: 0.6;
-        }
-      }
-    }
-
-    .footer_links {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-4);
-      font-size: var(--text-small);
-      font-weight: var(--primary-medium);
+      width: 100%;
+      display: flex;
     }
-
     .footer_link {
-      color: var(--text-2);
-      text-decoration: none;
-      transition: color var(--hover-duration) var(--hover-ease);
-      @media (hover: hover) {
-        &:hover {
-          color: var(--text);
-        }
+      color: var(--brand-500);
+      white-space: nowrap;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .footer_link:hover,
+    .footer_link[aria-current="page"] {
+      text-underline-offset: 0.3rem;
+      text-decoration: underline;
+    }
+    .footer_social_wrapper {
+      grid-column-gap: 2.25rem;
+      grid-row-gap: 2.25rem;
+      flex-flow: row;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+    }
+    .footer_social_list {
+      grid-column-gap: 1.5rem;
+      grid-row-gap: 1.5rem;
+      flex-flow: row;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+    }
+    .footer_social_link {
+      pointer-events: auto;
+      width: 1.5rem;
+      color: var(--brand-500);
+      flex: none;
+    }
+    .footer_social_link:hover {
+      transform: scale(1.2);
+    }
+    .footer_social_icon {
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+    .footer_address_wrapper {
+      pointer-events: auto;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      line-height: 1.8;
+      display: flex;
+    }
+    .footer_gradient {
+      z-index: 6;
+      pointer-events: none;
+      background-image: linear-gradient(#141414e6 10% 69%, #14141400);
+      width: 100%;
+      height: 21rem;
+      position: absolute;
+      inset: auto 0% 85%;
+    }
+    .footer_gradient.is-mobile {
+      display: none;
+    }
+    .footer_legal_wrapper {
+      z-index: 10;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      position: absolute;
+      inset: auto auto 2rem;
+    }
+    .footer_legal_content {
+      grid-column-gap: 0.8125rem;
+      grid-row-gap: 0.8125rem;
+      color: #ffffff3d;
+      flex-flow: row;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 25rem;
+      font-size: 1.25rem;
+      display: flex;
+    }
+    .footer_legal_icon {
+      aspect-ratio: 1;
+      object-fit: contain;
+      flex: none;
+      max-width: 2.25rem;
+      height: auto;
+    }
+    .footer_spline_block {
+      pointer-events: auto;
+      height: 100vh;
+      max-height: 73rem;
+      position: absolute;
+      inset: auto 0% 0%;
+    }
+    .footer_spline_image {
+      pointer-events: auto;
+      height: 100vh;
+      max-height: 73rem;
+      display: none;
+      position: absolute;
+      inset: auto 0% 0%;
+    }
+    @media (width < 62rem) {
+      .footer_wrap {
+        z-index: 10;
+      }
+      .footer_link {
+        font-size: 1.125rem;
+      }
+      .footer_social_link {
+        width: 1.25rem;
+      }
+      .footer_social_link:hover {
+        transform: none;
+      }
+      .footer_gradient {
+        z-index: 1;
+        background-image: linear-gradient(#141414, #141414cc 49%, #14141400);
+        height: 10rem;
+        inset: auto 0% 27rem;
+      }
+      .footer_legal_wrapper {
+        bottom: 0.5rem;
+      }
+      .footer_legal_content {
+        font-size: 1rem;
+      }
+      .footer_legal_icon {
+        max-width: 1.75rem;
+      }
+      .footer_spline_block {
+        width: 100%;
+        max-height: 33rem;
+      }
+      .footer_spline_image {
+        width: 100%;
+        max-height: 33rem;
       }
     }
-
-    .footer_bottom {
-      padding-top: var(--space-4);
-      border-top: var(--border-width) solid var(--border);
+    @media (width < 48rem) {
+      .footer_block {
+        padding-top: 4rem;
+        padding-bottom: 18rem;
+      }
+      .footer_gradient {
+        background-image: linear-gradient(#141414, #141414cc 63%, #14141400);
+        height: 14rem;
+        bottom: 18rem;
+      }
+      .footer_spline_image {
+        aspect-ratio: 3 / 1.4;
+        object-fit: contain;
+        width: 130%;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        display: block;
+        transform: translate(-11%);
+      }
     }
-
-    .footer_copyright {
+    @media (width < 30rem) {
+      .footer_block {
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding-top: 0;
+        padding-bottom: 25rem;
+      }
+      .footer_content {
+        grid-column-gap: 2.5rem;
+        grid-row-gap: 2.5rem;
+        max-width: none;
+      }
+      .footer_social_link {
+        width: 1.25rem;
+        overflow: visible;
+      }
+      .footer_gradient {
+        height: 7rem;
+        bottom: 11.7rem;
+      }
+      .footer_gradient.is-mobile {
+        background-image: linear-gradient(
+          0deg,
+          #141414,
+          #141414cc 49%,
+          #14141400
+        );
+        height: 3.4rem;
+        display: block;
+        inset: auto 0% 0%;
+      }
+      .footer_legal_wrapper {
+        bottom: 0.5rem;
+      }
+      .footer_legal_content {
+        grid-column-gap: 0.375rem;
+        grid-row-gap: 0.375rem;
+        max-width: none;
+        font-size: 0.625rem;
+      }
+      .footer_legal_icon {
+        max-width: 1.125rem;
+      }
+      .footer_spline_block {
+        max-height: 19rem;
+        display: none;
+      }
+      .footer_spline_image {
+        width: 145%;
+        max-height: 19rem;
+        transform: translate(-15%);
+      }
+    }
+    .footer_spline_block.visible-desktop {
+      display: none;
+    }
+    .footer_spline_image.visible-desktop {
+      display: none;
+    }
+    @media (width < 48rem) {
+      .footer_spline_block.visible-desktop {
+        display: block;
+      }
+      .footer_spline_image.visible-desktop {
+        display: block;
+      }
+    }
+    @media (width < 30rem) {
+      .footer_spline_block.visible-desktop {
+        max-width: 99%;
+      }
+      .footer_spline_image.visible-desktop {
+        max-width: 99%;
+      }
+    }
+    .section_footer {
+      z-index: 1;
+      pointer-events: none;
+      justify-content: flex-end;
+      align-items: flex-start;
+      height: 90vh;
+      max-height: 73rem;
+      padding-top: 2rem;
+      display: flex;
+      position: relative;
+    }
+    @media (width < 62rem) {
+      .section_footer {
+        background-color: var(--background);
+        pointer-events: auto;
+        flex-flow: column;
+        justify-content: flex-start;
+        align-items: center;
+        max-height: 38rem;
+        padding-top: 0;
+      }
+    }
+    .section_footer.pointer-events-auto {
+      pointer-events: auto;
+    }
+    .footer_wrap {
+      position: relative;
+      z-index: 3;
+      overflow: clip;
+      pointer-events: auto;
+    }
+    .footer_container {
+      padding-block: var(--section-space-large);
+    }
+    .footer_component {
+      width: 100%;
+    }
+    .footer_social_label,
+    .footer_address_label {
+      font-size: 1.25rem;
+      @media (width < 62rem) {
+        font-size: 1.125rem;
+      }
+    }
+    .footer_social_label {
+      font-weight: var(--primary-xbold);
+    }
+    .footer_address_label {
+      font-weight: var(--primary-bold);
+    }
+    .footer_address {
       color: var(--text-2);
     }
   }

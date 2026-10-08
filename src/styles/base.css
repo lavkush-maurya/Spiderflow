@@ -2,34 +2,36 @@
 :root {
   /* Swatches */
   --light-100: #ffffff;
-  --light-200: #ebebeb;
-  --light-300: #d9d9d9;
-  --dark-700: #453e42;
-  --dark-800: #2f2b2d;
-  --dark-900: #1f1d1e;
-  --brand-500: #c6fb50;
-  --brand-text: var(--dark-900);
+  --light-200: #a6a6a6;
+  --light-300: #696969;
+  --dark-700: #434343;
+  --dark-800: #000000;
+  --dark-900: #141414;
+  --brand-500: #c5e538;
+  --brand-text: var(--dark-800);
 
   /* Typography primitives */
-  --primary-family: var(--font-inter, system-ui, sans-serif);
+  --primary-family: var(--font-manrope, Arial, sans-serif);
   --primary-regular: 400;
   --primary-medium: 500;
+  --primary-semibold: 600;
   --primary-bold: 700;
-  --primary-trim-top: 0.4em;
-  --primary-trim-bottom: 0.38em;
+  --primary-xbold: 800;
+  --primary-trim-top: 0.5lh;
+  --primary-trim-bottom: 0.5lh;
 
   /* Letter spacing */
-  --letter-spacing-tight: -0.03em;
+  --letter-spacing-tight: 0em;
   --letter-spacing-normal: 0em;
 
   /* Line height */
-  --line-height-small: 1;
-  --line-height-medium: 1.1;
-  --line-height-large: 1.3;
+  --line-height-small: 1.1;
+  --line-height-medium: 1.2;
+  --line-height-large: 1.4;
   --line-height-huge: 1.5;
 
   /* Borders & focus */
-  --border-width: 0.0625rem;
+  --border-width: 1px;
   --focus-width: 0.125rem;
   --focus-offset: 0.1827rem;
   --focus-offset-inner: calc(var(--focus-width) * -1);
@@ -53,7 +55,9 @@
 
   /* Max width */
   --max-width-small: 70rem;
-  --max-width-main: calc(var(--viewport-max) / 16 * 1rem);
+  --max-width-main: 78.5rem;
+  --max-width-large: 93.75rem;
+  --max-width-xlarge: 98rem;
   --max-width-full: 100%;
 
   /* Nav */
@@ -61,130 +65,130 @@
 
   /* Typography styles */
   --display: clamp(var(--display-min) / 16 * 1rem, ((var(--display-min) - ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--display-max) / 16 * 1rem);
-  --display-min: 64;
-  --display-max: 112;
+  --display-min: 72;
+  --display-max: 72;
   --display-line-height: var(--line-height-small);
   --display-letter-spacing: var(--letter-spacing-tight);
   --display-text-transform: none;
-  --display-margin-top: var(--space-7);
-  --display-margin-bottom: var(--space-6);
+  --display-margin-top: 0;
+  --display-margin-bottom: 0;
   --display-font-family: var(--primary-family);
-  --display-font-weight: var(--primary-medium);
+  --display-font-weight: var(--primary-bold);
   --display-trim-top: var(--primary-trim-top);
   --display-trim-bottom: var(--primary-trim-bottom);
-  --display-text-wrap: balance;
+  --display-text-wrap: wrap;
 
   --h1: clamp(var(--h1-min) / 16 * 1rem, ((var(--h1-min) - ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h1-max) / 16 * 1rem);
-  --h1-min: 48;
-  --h1-max: 80;
+  --h1-min: 40;
+  --h1-max: 72;
   --h1-line-height: var(--line-height-small);
   --h1-letter-spacing: var(--letter-spacing-tight);
   --h1-text-transform: none;
-  --h1-margin-top: var(--space-7);
-  --h1-margin-bottom: var(--space-6);
+  --h1-margin-top: 0;
+  --h1-margin-bottom: 0;
   --h1-font-family: var(--primary-family);
-  --h1-font-weight: var(--primary-medium);
+  --h1-font-weight: var(--primary-bold);
   --h1-trim-top: var(--primary-trim-top);
   --h1-trim-bottom: var(--primary-trim-bottom);
-  --h1-text-wrap: balance;
+  --h1-text-wrap: wrap;
 
   --h2: clamp(var(--h2-min) / 16 * 1rem, ((var(--h2-min) - ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h2-max) / 16 * 1rem);
-  --h2-min: 40;
-  --h2-max: 64;
+  --h2-min: 32;
+  --h2-max: 60;
   --h2-line-height: var(--line-height-small);
   --h2-letter-spacing: var(--letter-spacing-tight);
   --h2-text-transform: none;
-  --h2-margin-top: var(--space-7);
-  --h2-margin-bottom: var(--space-5);
+  --h2-margin-top: 0;
+  --h2-margin-bottom: 0;
   --h2-font-family: var(--primary-family);
-  --h2-font-weight: var(--primary-medium);
+  --h2-font-weight: var(--primary-bold);
   --h2-trim-top: var(--primary-trim-top);
   --h2-trim-bottom: var(--primary-trim-bottom);
-  --h2-text-wrap: balance;
+  --h2-text-wrap: wrap;
 
   --h3: clamp(var(--h3-min) / 16 * 1rem, ((var(--h3-min) - ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h3-max) / 16 * 1rem);
-  --h3-min: 36;
-  --h3-max: 48;
+  --h3-min: 24;
+  --h3-max: 32;
   --h3-line-height: var(--line-height-medium);
   --h3-letter-spacing: var(--letter-spacing-tight);
   --h3-text-transform: none;
-  --h3-margin-top: var(--space-6);
-  --h3-margin-bottom: var(--space-5);
+  --h3-margin-top: 0;
+  --h3-margin-bottom: 0;
   --h3-font-family: var(--primary-family);
-  --h3-font-weight: var(--primary-medium);
+  --h3-font-weight: var(--primary-bold);
   --h3-trim-top: var(--primary-trim-top);
   --h3-trim-bottom: var(--primary-trim-bottom);
-  --h3-text-wrap: balance;
+  --h3-text-wrap: wrap;
 
   --h4: clamp(var(--h4-min) / 16 * 1rem, ((var(--h4-min) - ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h4-max) / 16 * 1rem);
-  --h4-min: 28;
-  --h4-max: 32;
+  --h4-min: 20;
+  --h4-max: 24;
   --h4-line-height: var(--line-height-medium);
   --h4-letter-spacing: var(--letter-spacing-tight);
   --h4-text-transform: none;
-  --h4-margin-top: var(--space-6);
-  --h4-margin-bottom: var(--space-4);
+  --h4-margin-top: 0;
+  --h4-margin-bottom: 0;
   --h4-font-family: var(--primary-family);
-  --h4-font-weight: var(--primary-medium);
+  --h4-font-weight: var(--primary-bold);
   --h4-trim-top: var(--primary-trim-top);
   --h4-trim-bottom: var(--primary-trim-bottom);
-  --h4-text-wrap: balance;
+  --h4-text-wrap: wrap;
 
   --h5: clamp(var(--h5-min) / 16 * 1rem, ((var(--h5-min) - ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h5-max) / 16 * 1rem);
-  --h5-min: 22;
-  --h5-max: 24;
+  --h5-min: 18;
+  --h5-max: 20;
   --h5-line-height: var(--line-height-medium);
   --h5-letter-spacing: var(--letter-spacing-tight);
   --h5-text-transform: none;
-  --h5-margin-top: var(--space-5);
-  --h5-margin-bottom: var(--space-4);
+  --h5-margin-top: 0;
+  --h5-margin-bottom: 0;
   --h5-font-family: var(--primary-family);
-  --h5-font-weight: var(--primary-medium);
+  --h5-font-weight: var(--primary-bold);
   --h5-trim-top: var(--primary-trim-top);
   --h5-trim-bottom: var(--primary-trim-bottom);
-  --h5-text-wrap: balance;
+  --h5-text-wrap: wrap;
 
   --h6: clamp(var(--h6-min) / 16 * 1rem, ((var(--h6-min) - ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h6-max) / 16 * 1rem);
   --h6-min: 16;
-  --h6-max: 18;
+  --h6-max: 16;
   --h6-line-height: var(--line-height-medium);
   --h6-letter-spacing: var(--letter-spacing-tight);
   --h6-text-transform: none;
-  --h6-margin-top: var(--space-5);
-  --h6-margin-bottom: var(--space-3);
+  --h6-margin-top: 0;
+  --h6-margin-bottom: 0;
   --h6-font-family: var(--primary-family);
-  --h6-font-weight: var(--primary-medium);
+  --h6-font-weight: var(--primary-semibold);
   --h6-trim-top: var(--primary-trim-top);
   --h6-trim-bottom: var(--primary-trim-bottom);
-  --h6-text-wrap: balance;
+  --h6-text-wrap: wrap;
 
   --text-large: clamp(var(--text-large-min) / 16 * 1rem, ((var(--text-large-min) - ((var(--text-large-max) - var(--text-large-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-large-max) - var(--text-large-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-large-max) / 16 * 1rem);
   --text-large-min: 18;
-  --text-large-max: 20;
+  --text-large-max: 24;
   --text-large-line-height: var(--line-height-large);
   --text-large-letter-spacing: var(--letter-spacing-normal);
   --text-large-text-transform: none;
-  --text-large-margin-top: var(--space-4);
-  --text-large-margin-bottom: var(--space-4);
+  --text-large-margin-top: 0;
+  --text-large-margin-bottom: 0;
   --text-large-font-family: var(--primary-family);
   --text-large-font-weight: var(--primary-regular);
   --text-large-trim-top: var(--primary-trim-top);
   --text-large-trim-bottom: var(--primary-trim-bottom);
-  --text-large-text-wrap: pretty;
+  --text-large-text-wrap: wrap;
 
   --text-main: clamp(var(--text-main-min) / 16 * 1rem, ((var(--text-main-min) - ((var(--text-main-max) - var(--text-main-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-main-max) - var(--text-main-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-main-max) / 16 * 1rem);
   --text-main-min: 16;
-  --text-main-max: 18;
+  --text-main-max: 20;
   --text-main-line-height: var(--line-height-huge);
   --text-main-letter-spacing: var(--letter-spacing-normal);
   --text-main-text-transform: none;
-  --text-main-margin-top: var(--space-4);
-  --text-main-margin-bottom: var(--space-4);
+  --text-main-margin-top: 0;
+  --text-main-margin-bottom: 0;
   --text-main-font-family: var(--primary-family);
   --text-main-font-weight: var(--primary-regular);
   --text-main-trim-top: var(--primary-trim-top);
   --text-main-trim-bottom: var(--primary-trim-bottom);
-  --text-main-text-wrap: pretty;
+  --text-main-text-wrap: wrap;
 
   --text-small: clamp(var(--text-small-min) / 16 * 1rem, ((var(--text-small-min) - ((var(--text-small-max) - var(--text-small-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-small-max) - var(--text-small-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-small-max) / 16 * 1rem);
   --text-small-min: 14;
@@ -192,18 +196,16 @@
   --text-small-line-height: var(--line-height-huge);
   --text-small-letter-spacing: var(--letter-spacing-normal);
   --text-small-text-transform: none;
-  --text-small-margin-top: var(--space-4);
-  --text-small-margin-bottom: var(--space-4);
+  --text-small-margin-top: 0;
+  --text-small-margin-bottom: 0;
   --text-small-font-family: var(--primary-family);
   --text-small-font-weight: var(--primary-regular);
   --text-small-trim-top: var(--primary-trim-top);
   --text-small-trim-bottom: var(--primary-trim-bottom);
-  --text-small-text-wrap: pretty;
+  --text-small-text-wrap: wrap;
 
   /* Site layout */
-  --site-margin: clamp(var(--site-margin-min) / 16 * 1rem, ((var(--site-margin-min) - ((var(--site-margin-max) - var(--site-margin-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--site-margin-max) - var(--site-margin-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--site-margin-max) / 16 * 1rem);
-  --site-margin-min: 16;
-  --site-margin-max: 48;
+  --site-margin: 1.25rem;
 
   --site-gutter: clamp(var(--site-gutter-min) / 16 * 1rem, ((var(--site-gutter-min) - ((var(--site-gutter-max) - var(--site-gutter-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--site-gutter-max) - var(--site-gutter-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--site-gutter-max) / 16 * 1rem);
   --site-gutter-min: 16;
@@ -237,18 +239,97 @@
   --space-8-min: 40;
   --space-8-max: 64;
 
-  --section-space-small: clamp(var(--section-space-small-min) / 16 * 1rem, ((var(--section-space-small-min) - ((var(--section-space-small-max) - var(--section-space-small-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-small-max) - var(--section-space-small-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-small-max) / 16 * 1rem);
-  --section-space-small-min: 48;
-  --section-space-small-max: 80;
-  --section-space-medium: clamp(var(--section-space-medium-min) / 16 * 1rem, ((var(--section-space-medium-min) - ((var(--section-space-medium-max) - var(--section-space-medium-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-medium-max) - var(--section-space-medium-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-medium-max) / 16 * 1rem);
-  --section-space-medium-min: 64;
-  --section-space-medium-max: 112;
-  --section-space-large: clamp(var(--section-space-large-min) / 16 * 1rem, ((var(--section-space-large-min) - ((var(--section-space-large-max) - var(--section-space-large-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-large-max) - var(--section-space-large-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-large-max) / 16 * 1rem);
-  --section-space-large-min: 88;
-  --section-space-large-max: 160;
+  --section-space-small: 3rem;
+  --section-space-medium: 7rem;
+  --section-space-large: 10rem;
   --section-space-nav-overlap: clamp(var(--section-space-nav-overlap-min) / 16 * 1rem, ((var(--section-space-nav-overlap-min) - ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-nav-overlap-max) / 16 * 1rem);
   --section-space-nav-overlap-min: 160;
   --section-space-nav-overlap-max: 224;
+}
+
+/* The site scales its root font size with the viewport, so every rem value follows the window. */
+html {
+  font-size: 1rem;
+}
+@media (width <= 108rem) {
+  html {
+    font-size: calc(0.0005970149253731183rem + 0.9253731343283581vw);
+  }
+}
+@media (width < 62rem) {
+  html {
+    font-size: calc(0.002861328124999951rem + 2.078125vw);
+  }
+}
+@media (width < 30rem) {
+  html {
+    font-size: calc(-0.002340481171548117rem + 3.744769874476987vw);
+  }
+}
+
+/* Site's own steps. Webflow shrank downward at 991 / 767 / 479; these are the same widths built upward. */
+:root {
+  --section-space-small: 1.4rem;
+  --section-space-medium: 3rem;
+  --section-space-large: 3.5rem;
+  --site-margin: 1.25rem;
+}
+@media (width >= 30rem) {
+  :root {
+    --site-margin: 2.5rem;
+  }
+}
+@media (width >= 48rem) {
+  :root {
+    --section-space-small: 2rem;
+    --section-space-medium: 5rem;
+    --section-space-large: 7rem;
+  }
+}
+@media (width >= 62rem) {
+  :root {
+    --section-space-small: 3rem;
+    --section-space-medium: 7rem;
+    --section-space-large: 10rem;
+    --site-margin: 0rem;
+  }
+}
+
+/* Type sizes step at the same widths; the fluid clamp() values above are replaced. */
+:root {
+  --display: 2.5rem;
+  --h1: 2.5rem;
+  --h2: 2rem;
+  --h3: 1.5rem;
+  --h4: 1.25rem;
+  --h5: 1.125rem;
+  --h6: 1rem;
+  --text-large: 1.125rem;
+  --text-main: 1rem;
+  --text-small: 0.8rem;
+}
+@media (width >= 30rem) {
+  :root {
+    --display: 3.5rem;
+    --h1: 3.5rem;
+    --h2: 3rem;
+    --h3: 1.75rem;
+    --h4: 1.375rem;
+    --h5: 1.25rem;
+    --text-large: 1.25rem;
+  }
+}
+@media (width >= 62rem) {
+  :root {
+    --display: 4.5rem;
+    --h1: 4.5rem;
+    --h2: 3.75rem;
+    --h3: 2rem;
+    --h4: 1.5rem;
+    --text-large: 1.5rem;
+    --text-main: 1.25rem;
+    --text-small: 1rem;
+  }
 }
 
 /* 2. Color themes */
@@ -297,9 +378,10 @@
   --background: var(--dark-900);
   --background-2: var(--dark-800);
   --background-3: var(--dark-700);
-  --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
+  --background-skeleton: transparent;
   --text: var(--light-100);
-  --text-2: color-mix(in lab, currentcolor 60%, transparent);
+  --text-2: var(--light-200);
+  --text-3: var(--light-300);
   --border: color-mix(in lab, var(--text) 20%, transparent);
   --heading-accent: var(--brand-500);
 
@@ -309,16 +391,16 @@
   --button-background: var(--brand-500);
   --button-border: var(--button-background);
   --button-text: var(--brand-text);
-  --button-background-hover: var(--text);
-  --button-border-hover: var(--button-background-hover);
-  --button-text-hover: var(--background);
+  --button-background-hover: var(--dark-800);
+  --button-border-hover: var(--brand-500);
+  --button-text-hover: var(--brand-500);
 
   --button-2-background: transparent;
-  --button-2-border: var(--border);
-  --button-2-text: var(--text);
-  --button-2-background-hover: var(--text);
-  --button-2-border-hover: var(--button-2-background-hover);
-  --button-2-text-hover: var(--background);
+  --button-2-border: var(--brand-500);
+  --button-2-text: var(--brand-500);
+  --button-2-background-hover: var(--brand-500);
+  --button-2-border-hover: var(--brand-500);
+  --button-2-text-hover: var(--dark-800);
 
   --link-text: var(--text);
   --link-border: var(--border);
@@ -655,4 +737,9 @@ h6,
     display: table;
     margin-bottom: calc(-0.5lh + var(--_trim-bottom));
   }
+}
+
+/* The site sets body copy at 1rem; paragraphs carry their own size. */
+body {
+  font-size: 1rem;
 }

@@ -1,0 +1,125 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import { imageSrc, type Project } from "@/utils/sanity.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  project: Project;
+}
+
+const { render = true, project } = Astro.props;
+---
+
+<Section
+  render={render && project.gallery?.length > 0}
+  class="section_project_visual"
+  width="xlarge"
+  paddingTop="none"
+  paddingBottom="none"
+  gap="0"
+>
+  <div class="project_visual_wrap">
+    <div class="project_visual_list" role="list">
+      {
+        project.gallery.map((image) => (
+          <div class="project_visual_item" role="listitem">
+            <div class="project_visual_image_wrapper">
+              <Img
+                class="project_visual_image"
+                src={imageSrc(image, 2000)}
+                width={image.width}
+                height={image.height}
+                alt={project.title}
+              />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="project_visual_button_wrapper">
+      {
+        project.websiteUrl && (
+          <Button
+            element="link"
+            icon="arrow-up-right"
+            class="is-icon"
+            href={project.websiteUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            Visit Website
+          </Button>
+        )
+      }
+      {
+        project.videoUrl && (
+          <Button
+            element="link"
+            emphasis="secondary"
+            href={project.videoUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            Video Overview
+          </Button>
+        )
+      }
+    </div>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .project_visual_image_wrapper {
+      border-radius: 0.8rem;
+      overflow: hidden;
+    }
+    .project_visual_image {
+      object-fit: contain;
+      position: relative;
+    }
+    .project_visual_list {
+      grid-column-gap: 3.75rem;
+      grid-row-gap: 3.75rem;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+    }
+    .project_visual_button_wrapper {
+      grid-column-gap: 1rem;
+      grid-row-gap: 1rem;
+      pointer-events: auto;
+      justify-content: center;
+      align-items: stretch;
+      margin-top: 4rem;
+      display: flex;
+    }
+    @media (width < 62rem) {
+      .project_visual_list {
+        grid-column-gap: 2rem;
+        grid-row-gap: 2rem;
+      }
+    }
+    @media (width < 30rem) {
+      .project_visual_list {
+        grid-column-gap: 1rem;
+        grid-row-gap: 1rem;
+      }
+      .project_visual_button_wrapper {
+        margin-top: 2rem;
+      }
+    }
+    .section_project_visual {
+      z-index: 2;
+      background-color: var(--background);
+      position: relative;
+    }
+    .project_visual_wrap {
+      width: 100%;
+    }
+  }
+</style>

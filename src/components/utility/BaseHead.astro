@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import { SITE_NAME, SITE_DESCRIPTION } from "@/consts.ts";
+import { getSiteSettings, imageSrc } from "@/utils/sanity.ts";
 import { isNoindexRoute } from "@/utils/seo.ts";
 import type { SeoProps } from "@/types.ts";
 
@@ -14,9 +15,14 @@ const {
   noindex,
 } = Astro.props;
 
+const settings = await getSiteSettings();
 const isNoindex = noindex ?? isNoindexRoute(Astro.url.pathname);
 
-const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const pageTitle = !title
+  ? SITE_NAME
+  : title.includes(SITE_NAME)
+    ? title
+    : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 ---
@@ -26,7 +32,7 @@ const socialImage = new URL(image, Astro.site);
   @layer base, patterns, components, utilities;
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<Font cssVariable="--font-inter" preload />
+<Font cssVariable="--font-manrope" preload />
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
@@ -44,6 +50,6 @@ const socialImage = new URL(image, Astro.site);
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" href={imageSrc(settings.favicon, 64)} />
+<link rel="apple-touch-icon" href={imageSrc(settings.webclip, 180)} />
 <meta name="generator" content={Astro.generator} />

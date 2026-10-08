@@ -19,22 +19,23 @@ it is answered, not at the end** — the end is exactly when the Webflow site
 gets unpublished and the answers stop being checkable.
 
 ```markdown
-- **Live URL** — what every page is compared against, until cutover
-- **Provenance** — Lumos for Webflow, or hand-built
-- **Code export** — path to the unzipped folder
-- **Collection CSVs** — path
-- **301 redirects** — path to the CSV from Site Settings → Publishing
-- **Webflow site ID** — `data-wf-site`, how every MCP call addresses the site
-- **CMS** — content collections, a headless CMS, or Webflow headless; and why
-- **Forms** — provider, and where submissions go
-- **Search** — what replaced Webflow's, or that the site has none
-- **Hosting** — where it deploys, and the domain cutover plan
-- **Breakpoints** — the site's own, in rem, replacing the framework's
-- **Collections** — each one, and the route or component it landed in
-- **List filters and sorts** — per list, since nothing but the Designer records them
-- **Out of scope** — Ecommerce, Memberships, Logic, and what was agreed instead
-- **Decisions** — anything the site's owner chose that the code cannot explain
-- **Still open** — questions waiting on an answer
+- **Live URL** — https://www.spiderflow.io (/, /work, /about, /meet, /projects/<slug> x7)
+- **Provenance** — hand-built Webflow (no `u-` classes, no `data-wf--` component attrs). Not Lumos for Webflow.
+- **Code export** — none. Source is the published site, snapshotted to `.webflow-snapshot/` (gitignored): HTML, shared CSS, asset URL list.
+- **Collection CSVs** — none; content scraped from the live pages. The connected Webflow MCP account gets 404 on this site ID, so it cannot read the CMS or component props.
+- **301 redirects** — not supplied (Site Settings → Publishing CSV still needed before cutover)
+- **Webflow site ID** — 6821d37ef390ef2757cf50f8
+- **CMS** — Sanity, project `uy2hfe7w`, dataset `production` (created 2026-10-08, org "Lavv"): projects, testimonials, About-page team members. Tokens live in `.env` (gitignored), never in the repo.
+- **Forms** — One "Contact Form" (estimate form in the footer, on every page): Project-Type, Budget, Figma-Loom-Project-Link, Brief, Name*, Email*. Rebuilt with `Form/*`, posts to `/api/contact`, which does NOT exist yet. Provider undecided (recommend Cloudflare Worker). Live form is `method=GET` with no visible submission target.
+- **Search** — none seen
+- **Hosting** — — (wrangler.jsonc present: Cloudflare Workers; no adapter yet, so no API route possible until chosen)
+- **Breakpoints** — Webflow 479/767/991 → 30rem/48rem/62rem. Ported rules keep desktop-first `(width < Nrem)` range queries (exactly equivalent); Grid/ContentWrapper/Slider literals changed 64rem→62rem. **The site also scales the ROOT font size**: `html{font-size: calc(…rem + 0.9254vw)}` ≤1728px, `2.078vw` ≤991px, `3.745vw` ≤479px (from the Webflow global embed, not the stylesheet). It lives in `base.css`; every rem value follows it.
+- **Collections** — Sanity types `project`, `tool`, `testimonial`, `teamMember`, plus `siteSettings` (singleton `_id: siteSettings`: logo, favicon, spider web, smoke, hero video/poster/Spline, footer art, social links, address, quote icon, Book-a-call URL), `service`, `feature` (How we're different), `value` (About), `toolCategory`. ALL images and the hero video are in Sanity; none ship in the repo (fonts excepted: `src/assets/fonts`). Schema is MCP-managed, no local Studio yet. Import script: `scripts/import-sanity.mjs` (reads gitignored `.webflow-snapshot/cms.json`). Tools were unnamed in Webflow; named by eye: Webflow, Custom Code, API Integration, Zapier, Email. `testimonial.project` reference links Matthias+Daniel→Linkbroker, Andrew→Andrew Cussens, Abhi→CRE.
+- **List filters and sorts** — Homepage projects: first 4 of 7 in Work-page order (Worksocial, Elitmind, Linkbroker, Andrew Cussens, SaasXpert, CRE, Samuele) → `featured` + `order`. Homepage testimonials: all 6. About team: all 4. Project page: a testimonial block shows only when linked testimonials exist; the 'Outcome' features tabs section is hidden on every project (not modelled). Project page 'More projects' shows 2 others (not yet confirmed which rule).
+- **Out of scope** — Webflow IX2 animations are rebuilt, not lifted (IX data is not in the published page; behaviour was read off the live site). `/meet` is a client-side redirect to https://meet.google.com/exd-sfhs-vhb (becomes an Astro redirect).
+- **Decisions** — 2026-10-08: published site as source instead of an export; new Sanity project. Tokens: type sizes and section spacing are STEPPED (not fluid) at the site's breakpoints; brand `#c5e538`; font Manrope (local, `src/assets/fonts`). Dropped on purpose: the leaked Webflow design-mode label "home_hero_heading" and its outline around the hero h1 (a bug on the live site). Swiper 14 and gsap are bundled (live loads Swiper 11 from jsDelivr, GSAP from Webflow's CDN); Spline uses `@splinetool/runtime` and lazy-loads. Form selects are native `<select>` (live used Finsweet's custom dropdown). `/meet` is an Astro redirect to the Google Meet link. `example-components` page removed. Reproduced from live: hero text stays pinned over the footer (position:fixed under a transparent footer).
+- **Pages built** — `/`, `/work`, `/about`, `/projects/[slug]` (7). Project page hides the hero image rule exactly like live: image shows only when a project has no linked testimonials. 'More projects' = first two others by `order`. 'What we delivered' tabs section is hidden on every live project and is not built.
+- **Still open** — 301 CSV; forms provider and endpoint; local Sanity Studio (schema is MCP-managed only); owner review of the first slice; rest of pages (/work, /about, /projects/[slug]); `Video Overview` lightbox (no project has a video URL today); Home loader and nav-hide timings approximated; hero-over-footer bug decision
 ```
 
 **This section belongs to the project, not to the framework.** In a fresh

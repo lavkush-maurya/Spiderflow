@@ -6,6 +6,7 @@ import { isNoindexRoute } from "./src/utils/seo.ts";
 
 export default defineConfig({
   site: SITE_URL,
+  redirects: { "/meet": "https://meet.google.com/exd-sfhs-vhb" },
   integrations: [
     sitemap({
       filter: (page) => !isNoindexRoute(new URL(page).pathname),
@@ -13,15 +14,40 @@ export default defineConfig({
   ],
   fonts: [
     {
-      name: "Inter",
-      cssVariable: "--font-inter",
+      name: "Manrope",
+      cssVariable: "--font-manrope",
       provider: fontProviders.local(),
       options: {
         variants: [
           {
+            weight: 300,
+            style: "normal",
+            src: ["./src/assets/fonts/Manrope-Light.woff2"],
+          },
+          {
             weight: 400,
             style: "normal",
-            src: ["./src/assets/fonts/inter-regular.woff2"],
+            src: ["./src/assets/fonts/Manrope-Regular.woff2"],
+          },
+          {
+            weight: 500,
+            style: "normal",
+            src: ["./src/assets/fonts/Manrope-Medium.woff2"],
+          },
+          {
+            weight: 600,
+            style: "normal",
+            src: ["./src/assets/fonts/Manrope-SemiBold.woff2"],
+          },
+          {
+            weight: 700,
+            style: "normal",
+            src: ["./src/assets/fonts/Manrope-Bold.woff2"],
+          },
+          {
+            weight: 800,
+            style: "normal",
+            src: ["./src/assets/fonts/Manrope-ExtraBold.woff2"],
           },
         ],
       },

@@ -1,0 +1,125 @@
+---
+import Img from "@/components/media/Img.astro";
+import { getSiteSettings, imageSrc } from "@/utils/sanity.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+const { webclip } = await getSiteSettings();
+---
+
+{
+  render && (
+    <div class="home_loader" aria-hidden="true">
+      <div class="home_loader_content">
+        <div class="home_loader_web" />
+        <div class="home_loader_logo-wrap">
+          <Img
+            class="home_loader_logo"
+            src={imageSrc(webclip, 200)}
+            width={webclip.width}
+            height={webclip.height}
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { gsap } from "gsap";
+
+  const loader = document.querySelector<HTMLElement>(".home_loader");
+
+  if (loader) {
+    const THIRTY_MINUTES = 30 * 60 * 1000;
+    const now = Date.now();
+    let lastVisit: string | null = null;
+    try {
+      lastVisit = localStorage.getItem("lastVisit");
+      localStorage.setItem("lastVisit", String(now));
+    } catch {
+      /* storage blocked: always play */
+    }
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if ((lastVisit && now - Number(lastVisit) < THIRTY_MINUTES) || reduced) {
+      loader.style.display = "none";
+      document.documentElement.dispatchEvent(
+        new CustomEvent("home-loader-done"),
+      );
+    } else {
+      const web = loader.querySelector(".home_loader_web");
+      const logo = loader.querySelector(".home_loader_logo-wrap");
+      gsap.set(loader, { opacity: 1, pointerEvents: "auto" });
+      gsap
+        .timeline({
+          onComplete: () => {
+            loader.style.display = "none";
+            document.documentElement.dispatchEvent(
+              new CustomEvent("home-loader-done"),
+            );
+          },
+        })
+        .from(web, {
+          scaleY: 0,
+          transformOrigin: "top",
+          duration: 1,
+          ease: "power2.out",
+        })
+        .from(logo, { y: "-40vh", duration: 1, ease: "power2.out" }, "<")
+        .to(logo, {
+          y: 8,
+          duration: 0.5,
+          yoyo: true,
+          repeat: 3,
+          ease: "sine.inOut",
+        })
+        .to(
+          loader,
+          { yPercent: -100, duration: 0.8, ease: "power3.inOut" },
+          "+=0.2",
+        );
+    }
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .home_loader {
+      z-index: 101;
+      opacity: 0;
+      pointer-events: none;
+      background-color: #0e0f0e;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: center;
+      position: fixed;
+      inset: 0%;
+    }
+    .home_loader_logo-wrap {
+      width: 5rem;
+      height: 5rem;
+      transform: scale(1);
+    }
+    .home_loader_web {
+      background-color: var(--dark-700);
+      border-radius: 1rem;
+      width: 0.1rem;
+      height: 80vh;
+      margin-top: 0;
+      margin-bottom: -0.5rem;
+    }
+    .home_loader_content {
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+    }
+  }
+</style>

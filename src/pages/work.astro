@@ -1,0 +1,16 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/section/PageHero.astro";
+import Projects from "@/components/section/Projects.astro";
+import { getProjects } from "@/utils/sanity.ts";
+
+const projects = await getProjects();
+---
+
+<Layout title="Work">
+  <PageHero
+    title="Proof of work"
+    text="We help teams launch faster and market better — through purposeful, high-performance Webflow builds."
+  />
+  <Projects projects={projects} variant="work" />
+</Layout>

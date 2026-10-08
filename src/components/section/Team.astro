@@ -1,0 +1,186 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Img from "@/components/media/Img.astro";
+import SpiderWeb from "@/components/media/SpiderWeb.astro";
+import { getTeam, imageSrc } from "@/utils/sanity.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+const team = await getTeam();
+---
+
+<Section
+  render={render && team.length > 0}
+  class="section_team"
+  paddingTop="large"
+  paddingBottom="large"
+  gap="0"
+>
+  <div class="team_wrap">
+    <div class="team_heading_wrapper">
+      <Eyebrow tag="p">Our team</Eyebrow>
+      <Heading tag="h2" class="heading-accent"
+        >The Builders <strong>of Spiderflow</strong></Heading
+      >
+    </div>
+    <div class="team_content">
+      <div class="team_wrapper">
+        <div class="team_list" role="list">
+          {
+            team.map((member) => (
+              <div class="team_item" role="listitem">
+                <div class="team_item_content">
+                  <div class="team_item_image_wrapper">
+                    <Img
+                      class="team_item_image"
+                      src={imageSrc(member.image, 900)}
+                      width={member.image.width}
+                      height={member.image.height}
+                      alt={member.name}
+                    />
+                  </div>
+                  <div class="team_item_info">
+                    <h3 class="team_item_heading">{member.name}</h3>
+                    <div class="team_item_role">{member.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <SpiderWeb variant="team" />
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .team_wrap {
+      grid-column-gap: 7.5rem;
+      grid-row-gap: 7.5rem;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+      position: relative;
+    }
+    .team_heading_wrapper {
+      grid-column-gap: 1rem;
+      grid-row-gap: 1rem;
+      text-align: center;
+      flex-flow: column;
+      max-width: 25rem;
+      display: flex;
+    }
+    .team_content {
+      width: 100%;
+    }
+    .team_list {
+      grid-column-gap: 1.75rem;
+      grid-row-gap: 1.75rem;
+      flex-flow: wrap;
+      grid-template-rows: auto;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-auto-columns: 1fr;
+      justify-content: center;
+      align-items: center;
+      display: grid;
+    }
+    .team_item {
+      aspect-ratio: 400 / 540;
+      background-image: linear-gradient(#414141, #fff0);
+      flex: none;
+      width: 100%;
+      max-width: 25rem;
+      padding: 1px;
+    }
+    .team_item_content {
+      background-image: linear-gradient(#212121, #222);
+      flex-flow: column;
+      height: 100%;
+      display: flex;
+    }
+    .team_item_image_wrapper {
+      aspect-ratio: 1;
+      width: 100%;
+      max-width: 25rem;
+    }
+    .team_item_info {
+      grid-column-gap: 0.5rem;
+      grid-row-gap: 0.5rem;
+      flex-flow: column;
+      flex: 1;
+      justify-content: flex-start;
+      align-items: flex-start;
+      width: 100%;
+      height: 100%;
+      padding: 1rem;
+      display: flex;
+    }
+    .team_item_heading {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    @media (width < 62rem) {
+      .team_wrap {
+        grid-column-gap: 3.5rem;
+        grid-row-gap: 3.5rem;
+      }
+      .team_list {
+        grid-column-gap: 1.5rem;
+        grid-row-gap: 1.5rem;
+        grid-template-columns: 1fr 1fr;
+      }
+      .team_item {
+        max-width: 20rem;
+      }
+      .team_item_image_wrapper {
+        flex: 1;
+      }
+      .team_item_info {
+        padding: 1.6rem;
+      }
+      .team_item_heading {
+        font-size: 1.625rem;
+      }
+    }
+    @media (width < 30rem) {
+      .team_wrap {
+        grid-column-gap: 2.5rem;
+        grid-row-gap: 2.5rem;
+      }
+      .team_list {
+        display: flex;
+      }
+      .team_item {
+        aspect-ratio: auto;
+        max-width: none;
+      }
+      .team_item_heading {
+        font-size: 1.5rem;
+      }
+    }
+    .section_team {
+      z-index: 3;
+      background-color: var(--background);
+      position: relative;
+    }
+    .team_wrap {
+      width: 100%;
+    }
+    .team_heading_wrapper {
+      --_alignment: center;
+    }
+    .team_item_role {
+      color: var(--text-2);
+    }
+  }
+</style>

@@ -32,6 +32,8 @@ interface Props extends HTMLAttributes<"section"> {
   gap?: ContainerGap;
   /** Content alignment. */
   align?: "start" | "center" | "end";
+  /** Content max width. */
+  width?: "main" | "large" | "xlarge";
   /** Fill the viewport height. */
   fullHeight?: boolean;
   /** Inner container classes. */
@@ -47,6 +49,7 @@ const {
   paddingBottom = "medium",
   gap = "8",
   align,
+  width = "main",
   fullHeight = false,
   containerClass,
   containerAttrs = {},
@@ -90,6 +93,7 @@ const background = await slotContent(Astro.slots, "background");
           class:list={[
             "container",
             gap !== "8" && `gap-${gap}`,
+            width !== "main" && `width-${width}`,
             containerClass,
             containerAttrsClass,
           ]}
@@ -101,3 +105,14 @@ const background = await slotContent(Astro.slots, "background");
     </section>
   )
 }
+
+<style is:global>
+  @layer components {
+    .container.width-large {
+      max-width: var(--max-width-large);
+    }
+    .container.width-xlarge {
+      max-width: var(--max-width-xlarge);
+    }
+  }
+</style>

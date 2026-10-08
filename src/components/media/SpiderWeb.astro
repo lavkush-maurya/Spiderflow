@@ -1,0 +1,123 @@
+---
+import Img from "@/components/media/Img.astro";
+import { getSiteSettings, imageSrc } from "@/utils/sanity.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Placement of the web within its section. */
+  variant?:
+    | "default"
+    | "projects"
+    | "services"
+    | "different"
+    | "hero-left"
+    | "hero-right"
+    | "project-info"
+    | "team"
+    | "values"
+    | "project-hero-top"
+    | "project-hero-bottom";
+}
+
+const { render = true, variant = "default" } = Astro.props;
+const { spiderWeb: web } = await getSiteSettings();
+---
+
+{
+  render && (
+    <div
+      class:list={[
+        "spider-web_wrapper",
+        variant.startsWith("project-hero")
+          ? variant.replace("project-hero-", "project_hero_")
+          : variant !== "default" && `is-${variant}`,
+      ]}
+      aria-hidden="true"
+    >
+      <Img
+        class="spider-web_image"
+        src={imageSrc(web, 1600)}
+        width={web.width}
+        height={web.height}
+      />
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .spider-web_wrapper {
+      z-index: -1;
+      aspect-ratio: 1;
+      opacity: 0.08;
+      pointer-events: none;
+      flex: none;
+      width: 100%;
+      max-width: 48rem;
+      display: none;
+      position: absolute;
+      inset: auto auto 60% 70%;
+    }
+    .spider-web_wrapper.is-projects {
+      max-width: 47rem;
+      inset: 60% 81% auto auto;
+    }
+    .spider-web_wrapper.is-services {
+      z-index: 0;
+      max-width: 35.6rem;
+      bottom: 71%;
+      left: 82%;
+    }
+    .spider-web_wrapper.is-different {
+      max-width: 42rem;
+      inset: auto 88% 53% auto;
+    }
+    .spider-web_wrapper.is-hero-left {
+      max-width: 60rem;
+      position: fixed;
+      inset: auto 73% 38% auto;
+    }
+    .spider-web_wrapper.is-hero-right {
+      max-width: 53rem;
+      position: fixed;
+      inset: 40% auto auto 71%;
+    }
+    .spider-web_wrapper.is-project-info {
+      max-width: 48rem;
+      display: none;
+      inset: -6rem 80% auto auto;
+    }
+    .spider-web_wrapper.is-team {
+      max-width: 43rem;
+      inset: 72% auto auto 81%;
+    }
+    .spider-web_wrapper.is-values {
+      max-width: 46rem;
+      inset: 40% 86% auto auto;
+    }
+    .spider-web_image {
+      mix-blend-mode: lighten;
+      object-fit: contain;
+    }
+    .spider-web_wrapper.project_hero_top {
+      display: none;
+      position: fixed;
+      bottom: 50%;
+      left: 74%;
+    }
+    .spider-web_wrapper.project_hero_bottom {
+      max-width: 60rem;
+      position: fixed;
+      inset: 49% 73% auto auto;
+    }
+    @media (width < 30rem) {
+      .spider-web_wrapper.is-hero-left,
+      .spider-web_wrapper.is-hero-right,
+      .spider-web_wrapper.project_hero_top,
+      .spider-web_wrapper.project_hero_bottom {
+        display: none;
+      }
+    }
+  }
+</style>

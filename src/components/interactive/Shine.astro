@@ -1,0 +1,65 @@
+---
+/** Spotlight that follows the pointer inside `.item_shine_wrapper` cards. Include once per page that uses them. */
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && <Fragment />}
+
+<script>
+  if (matchMedia("(hover: hover)").matches) {
+    document
+      .querySelectorAll<HTMLElement>(".item_shine_wrapper")
+      .forEach((card) => {
+        const shine = card.querySelector<HTMLElement>(".item_shine_block");
+        if (!shine) return;
+        card.addEventListener("pointermove", (event) => {
+          const box = card.getBoundingClientRect();
+          const x = event.clientX - box.left - shine.offsetWidth / 2;
+          const y = event.clientY - box.top - shine.offsetHeight / 2;
+          shine.style.transform = `translate(${x}px, ${y}px)`;
+        });
+      });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .item_shine_wrapper {
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 1px;
+      display: flex;
+      position: relative;
+      overflow: clip;
+    }
+    .item-hover-content {
+      z-index: 2;
+      background-color: #000;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: center;
+      height: 100%;
+      display: flex;
+      position: relative;
+    }
+    .item_shine_block {
+      z-index: -1;
+      aspect-ratio: 1;
+      pointer-events: none;
+      background-image: radial-gradient(circle, #fff3, #fff0);
+      flex: none;
+      width: 70%;
+      position: absolute;
+      inset: 0% auto auto 0%;
+    }
+    .item_shine_block {
+      will-change: transform;
+    }
+  }
+</style>

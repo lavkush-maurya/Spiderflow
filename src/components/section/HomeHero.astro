@@ -1,0 +1,513 @@
+---
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+import Spline from "@/components/media/Spline.astro";
+import { getSiteSettings, imageSrc } from "@/utils/sanity.ts";
+
+import scrollDown from "@/assets/icons/scroll-down.svg";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+const settings = await getSiteSettings();
+const { smoke, spiderWeb: web } = settings;
+---
+
+{
+  render && (
+    <>
+      <section class="home_spline_wrapper" aria-hidden="true">
+        <div class="home_spline_video-wrap">
+          <div class="home_spline_video">
+            <video
+              autoplay
+              loop
+              muted
+              playsinline
+              poster={imageSrc(settings.heroPoster, 1600)}
+            >
+              {settings.heroVideoMp4 && (
+                <source src={settings.heroVideoMp4} type="video/mp4" />
+              )}
+              {settings.heroVideoWebm && (
+                <source src={settings.heroVideoWebm} type="video/webm" />
+              )}
+            </video>
+          </div>
+        </div>
+        <Spline class="home_spline" url={settings.heroSplineUrl ?? ""} />
+      </section>
+      <section class="section_home_hero">
+        <div class="container width-large">
+          <div class="home_hero_wrap">
+            <div class="home_hero_content_block">
+              <div class="home_hero_content">
+                <div class="home_hero_info">
+                  <Heading
+                    tag="h1"
+                    variant="inherit"
+                    class="home_hero_info_text_gradient"
+                  >
+                    <span class="home_hero_info_text">
+                      Don&#x27;t let your website be your{" "}
+                      <strong class="is-home-hero">bottleneck</strong>
+                    </span>
+                  </Heading>
+                </div>
+                <Paragraph variant="main">
+                  We help people ideate, design, develop and maintain beautiful
+                  websites that convert.
+                </Paragraph>
+                <div class="home_hero_button_wrapper">
+                  <Button
+                    element="link"
+                    icon="arrow"
+                    href={settings.bookCallUrl}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Book a call
+                  </Button>
+                </div>
+              </div>
+            </div>
+            <div class="home_hero_smoke_wrapper">
+              <Img
+                class="home_hero_smoke"
+                src={imageSrc(smoke)}
+                width={smoke.width}
+                height={smoke.height}
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="home_hero_web_wrapper is-second">
+          <Img
+            class="home_hero_web"
+            src={imageSrc(web, 1600)}
+            width={web.width}
+            height={web.height}
+          />
+        </div>
+        <div class="home_hero_interection-dummy" />
+        <div class="home_hero_web_wrapper">
+          <Img
+            class="home_hero_web"
+            src={imageSrc(web, 1600)}
+            width={web.width}
+            height={web.height}
+          />
+        </div>
+        <a href="#work" class="scroll-down_block" aria-label="Scroll to work">
+          <Icon
+            class="scroll-down_icon"
+            src={scrollDown}
+            variant="full-width"
+          />
+        </a>
+        <div class="home_hero_gradient" />
+      </section>
+    </>
+  )
+}
+
+<script>
+  const spline = document.querySelector<HTMLElement>(".home_spline");
+  if (spline) {
+    const show = () => spline.classList.add("is-visible");
+    const loader = document.querySelector<HTMLElement>(".home_loader");
+    if (!loader || getComputedStyle(loader).display === "none") show();
+    else
+      document.documentElement.addEventListener("home-loader-done", show, {
+        once: true,
+      });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .home_hero_info_text strong {
+      color: var(--brand-500);
+      font-weight: inherit;
+      -webkit-text-fill-color: var(--brand-500);
+    }
+    .home_spline {
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      &.is-visible {
+        opacity: 1;
+      }
+    }
+    .scroll-down_block .scroll-down_icon {
+      width: 0.75rem;
+      height: auto;
+      aspect-ratio: 12 / 16;
+      animation: scroll-down-hint 2.1s ease infinite;
+    }
+    @keyframes scroll-down-hint {
+      0%,
+      45% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      55%,
+      99% {
+        opacity: 0;
+        transform: translateY(1rem);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .home_hero_wrap {
+      width: 100%;
+      z-index: 5;
+      pointer-events: none;
+      justify-content: center;
+      align-items: center;
+      height: 80svh;
+      margin-top: 9.6rem;
+      display: flex;
+      position: relative;
+    }
+    .home_hero_content {
+      grid-column-gap: 3rem;
+      grid-row-gap: 3rem;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 27rem;
+      margin-bottom: 6rem;
+      display: flex;
+    }
+    .home_hero_info {
+      width: 100%;
+      max-width: 52rem;
+      margin-bottom: 0;
+      position: relative;
+    }
+    .home_hero_info_text {
+      display: block;
+      z-index: 6;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .home_hero_info_text_gradient {
+      -webkit-text-fill-color: transparent;
+      background-image: linear-gradient(110deg, #ffffffc7, #ffffff38);
+      -webkit-background-clip: text;
+      background-clip: text;
+      position: relative;
+      overflow: visible;
+    }
+    .home_hero_web {
+      mix-blend-mode: lighten;
+      object-fit: contain;
+    }
+    .home_hero_web_wrapper {
+      aspect-ratio: 1;
+      opacity: 0;
+      pointer-events: none;
+      flex: none;
+      width: 100%;
+      max-width: 38.625rem;
+      display: none;
+      position: fixed;
+      inset: auto 0% 0% auto;
+      transform: translate(21%, 15%);
+    }
+    .home_hero_web_wrapper.is-second {
+      transform-origin: 43% 32%;
+      max-width: 1rem;
+      inset: 0 100% auto auto;
+      transform: scale(67);
+    }
+    .home_hero_smoke_wrapper {
+      z-index: 20;
+      aspect-ratio: 2246 / 583;
+      opacity: 0.01;
+      filter: blur(14.5rem);
+      pointer-events: none;
+      width: 100vw;
+      margin-left: auto;
+      margin-right: auto;
+      position: absolute;
+      inset: auto auto -10rem;
+    }
+    .home_hero_smoke {
+      object-fit: contain;
+    }
+    .home_spline {
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      max-height: 100svh;
+      margin-left: 0;
+    }
+    .home_spline_wrapper {
+      z-index: 1;
+      width: 100%;
+      height: 100vh;
+      position: sticky;
+      inset: 0% 0% auto;
+    }
+    .home_hero_button_wrapper {
+      pointer-events: auto;
+    }
+    .home_hero_content_block {
+      flex-flow: row;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 93rem;
+      display: flex;
+      position: fixed;
+    }
+    .home_hero_interection-dummy {
+      pointer-events: none;
+      width: 100%;
+      height: 70svh;
+      position: absolute;
+      inset: auto 0% 0;
+    }
+    .home_hero_gradient {
+      display: none;
+    }
+    .home_spline_video {
+      display: none;
+    }
+    @media (width < 62rem) {
+      .home_hero_wrap {
+        grid-column-gap: 12rem;
+        grid-row-gap: 12rem;
+        pointer-events: auto;
+        flex-flow: wrap;
+        height: auto;
+        margin-top: 0;
+      }
+      .home_hero_content {
+        grid-column-gap: 1rem;
+        grid-row-gap: 1rem;
+        max-width: 34rem;
+        margin-bottom: 0;
+      }
+      .home_hero_info {
+        margin-bottom: 0;
+      }
+      .home_hero_info_text {
+        font-size: 2.4rem;
+      }
+      .home_hero_web_wrapper,
+      .home_hero_web_wrapper.is-second {
+        display: none;
+      }
+      .home_spline_wrapper {
+        aspect-ratio: 3 / 1.7;
+        width: 135%;
+        height: auto;
+        transform: translate(-25%);
+      }
+      .home_hero_content_block {
+        grid-column-gap: 5rem;
+        grid-row-gap: 5rem;
+        flex-flow: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+      }
+      .home_hero_interection-dummy {
+        inset: 100% 0% auto;
+      }
+      .home_hero_gradient {
+        background-image: linear-gradient(
+          180deg,
+          transparent,
+          #141414 23%,
+          var(--background)
+        );
+        width: 100%;
+        height: 22rem;
+        padding: 0;
+        display: block;
+        position: absolute;
+        inset: auto 0% 0%;
+      }
+    }
+    @media (width < 30rem) {
+      .home_hero_wrap {
+        grid-column-gap: 5rem;
+        grid-row-gap: 5rem;
+        justify-content: flex-start;
+        align-items: flex-end;
+        transform: translate(0, -1rem);
+      }
+      .home_hero_content {
+        grid-column-gap: 1.5rem;
+        grid-row-gap: 1.5rem;
+      }
+      .home_hero_info_text {
+        font-size: 2rem;
+      }
+      .home_hero_web_wrapper {
+        display: none;
+      }
+      .home_spline {
+        max-height: none;
+        display: none;
+        position: relative;
+        top: 4.2rem;
+      }
+      .home_spline_wrapper {
+        aspect-ratio: auto;
+        pointer-events: none;
+        width: 100%;
+        top: 3rem;
+        transform: none;
+      }
+      .home_hero_content_block {
+        margin-bottom: 1rem;
+      }
+      .home_hero_gradient {
+        z-index: 3;
+        background-image: linear-gradient(
+          180deg,
+          #0000,
+          var(--background) 26%,
+          var(--background)
+        );
+        pointer-events: none;
+        width: 100%;
+        height: 60vh;
+        padding: 0;
+        display: block;
+        position: absolute;
+        inset: auto 0% -6rem;
+      }
+      .home_spline_video {
+        z-index: 0;
+        width: 100%;
+        max-height: 36rem;
+        display: flex;
+      }
+      .home_spline_video-wrap {
+        z-index: -1;
+        pointer-events: auto;
+        position: relative;
+      }
+    }
+    .home_hero_content_block._wf-design-mode {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (width < 62rem) {
+      .home_spline_wrapper.ratio-3x2 {
+        aspect-ratio: 3 / 1.6;
+        width: 50rem;
+        max-width: 120%;
+      }
+      .home_hero_content_block._wf-design-mode {
+        grid-column-gap: 3.5rem;
+        grid-row-gap: 3.5rem;
+        opacity: 1;
+      }
+    }
+    .scroll-down_block {
+      z-index: 0;
+      aspect-ratio: 28 / 45;
+      pointer-events: auto;
+      color: #545454;
+      cursor: pointer;
+      border: 0.1875rem solid #545454;
+      border-radius: 1rem;
+      flex-flow: column;
+      flex: none;
+      justify-content: flex-start;
+      align-self: center;
+      align-items: center;
+      width: 1.75rem;
+      margin-bottom: 2rem;
+      margin-left: -1rem;
+      padding: 0.25rem 0.5rem 0.5rem;
+      display: flex;
+      position: fixed;
+      inset: auto auto 0;
+      transform: none;
+    }
+    .scroll-down_icon {
+      aspect-ratio: 12 / 16;
+      flex: none;
+      justify-content: center;
+      align-items: flex-start;
+      width: 0.75rem;
+      display: flex;
+    }
+    @media (width < 62rem) {
+      .scroll-down_block {
+        display: none;
+        left: 47.5%;
+      }
+    }
+    @media (width < 30rem) {
+      .scroll-down_block {
+        top: 88vh;
+        left: 46%;
+      }
+    }
+    .section_home_hero {
+      z-index: 1;
+      pointer-events: none;
+      height: 170svh;
+      color: var(--text);
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      margin-top: -100vh;
+      display: flex;
+      position: relative;
+      overflow: clip;
+    }
+    @media (width < 62rem) {
+      .section_home_hero {
+        justify-content: flex-end;
+        align-items: center;
+        height: 100svh;
+        margin-top: -64vh;
+        padding-top: 3rem;
+        padding-bottom: 5rem;
+      }
+    }
+    @media (width < 48rem) {
+      .section_home_hero {
+        margin-top: -60vh;
+      }
+    }
+    @media (width < 30rem) {
+      .section_home_hero {
+        z-index: 2;
+        margin-top: -61svh;
+        padding-bottom: 2rem;
+        position: static;
+      }
+    }
+    .section_home_hero.pointer-events-auto {
+      pointer-events: auto;
+    }
+    @media (width < 62rem) {
+      .section_home_hero.pointer-events-auto {
+        justify-content: center;
+        align-items: center;
+        height: 100svh;
+      }
+    }
+  }
+</style>

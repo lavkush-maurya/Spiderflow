@@ -1,0 +1,470 @@
+---
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+import SpiderWeb from "@/components/media/SpiderWeb.astro";
+import chevronLeft from "@/assets/icons/chevron-left.svg";
+import chevronRight from "@/assets/icons/chevron-right.svg";
+import { imageSrc, type Project } from "@/utils/sanity.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  project: Project;
+}
+
+const { render = true, project } = Astro.props;
+const { testimonials } = project;
+---
+
+{
+  render && (
+    <section class="section_project_hero">
+      <div class="container width-large project_hero_container">
+        <div class="project_hero_wrap">
+          <div class="project_hero_block">
+            <div class="project_hero_content">
+              <div class="project_hero_content_top">
+                <div class="gradient_heading_wrapper">
+                  <Heading tag="h1" variant="h2">
+                    {project.title}
+                  </Heading>
+                </div>
+                <Paragraph variant="main">{project.summary}</Paragraph>
+                {project.tools?.length > 0 && (
+                  <div class="project_hero_tools_block">
+                    <ul class="project_hero_tools_list">
+                      {project.tools.map((tool) => (
+                        <li class="project_hero_tools_item">
+                          <div class="project_hero_tools_icon_wrapper">
+                            <Img
+                              class="project_hero_tools_icon"
+                              src={imageSrc(tool.logo, 128)}
+                              width={tool.logo.width}
+                              height={tool.logo.height}
+                              alt={tool.name}
+                            />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+              <div class="project_hero_button_wrapper">
+                {project.websiteUrl && (
+                  <Button
+                    element="link"
+                    icon="arrow-up-right"
+                    class="is-icon"
+                    href={project.websiteUrl}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Visit Website
+                  </Button>
+                )}
+                {project.videoUrl && (
+                  <Button
+                    element="link"
+                    emphasis="secondary"
+                    href={project.videoUrl}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Video Overview
+                  </Button>
+                )}
+              </div>
+            </div>
+            {testimonials.length > 0 && (
+              <div class="project_hero_testimonial_block">
+                <div class="project_hero_testimonial_wrapper">
+                  <div class="project_hero_testimonial_list">
+                    {testimonials.map((testimonial) => (
+                      <div class="project_hero_testimonial_item_wrapper">
+                        <div class="project_hero_testimonial_border">
+                          <div class="project_hero_testimonial_item">
+                            <div class="project_hero_testimonial_text_wrapper">
+                              <p class="project_hero_testimonial_quote">
+                                {testimonial.quote}
+                              </p>
+                            </div>
+                            <div class="project_hero_testimonial_image_wrapper">
+                              {testimonial.image && (
+                                <Img
+                                  class="project_hero_testimonial_image"
+                                  src={imageSrc(testimonial.image, 240)}
+                                  width={testimonial.image.width}
+                                  height={testimonial.image.height}
+                                  alt={testimonial.name}
+                                />
+                              )}
+                              <div class="project_hero_testimonial_info">
+                                <div class="project_hero_testimonial_name">
+                                  {testimonial.name}
+                                </div>
+                                {testimonial.role && (
+                                  <div class="project_hero_testimonial_meta">
+                                    {testimonial.role}
+                                  </div>
+                                )}
+                                {testimonial.industry && (
+                                  <div class="project_hero_testimonial_meta">
+                                    {testimonial.industry}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {testimonials.length > 1 && (
+                  <div class="project_hero_testimonial_arrow_list">
+                    <button
+                      type="button"
+                      class="project_hero_testimonial_arrow_wrapper is-prev"
+                      aria-label="Previous testimonial"
+                    >
+                      <Icon
+                        class="testimonial_arrow"
+                        src={chevronLeft}
+                        variant="full-width"
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      class="project_hero_testimonial_arrow_wrapper is-next"
+                      aria-label="Next testimonial"
+                    >
+                      <Icon
+                        class="testimonial_arrow"
+                        src={chevronRight}
+                        variant="full-width"
+                      />
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+            {project.heroImage && testimonials.length === 0 && (
+              <div class="project_hero_image-wrap">
+                <Img
+                  class="project_hero_visual"
+                  src={imageSrc(project.heroImage, 1600)}
+                  width={project.heroImage.width}
+                  height={project.heroImage.height}
+                  alt={project.title}
+                  loading="eager"
+                />
+              </div>
+            )}
+          </div>
+          <SpiderWeb variant="project-hero-top" />
+          <SpiderWeb variant="project-hero-bottom" />
+          <div class="project_hero_mobile_gradient" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import Swiper from "swiper";
+  import { Autoplay, Navigation } from "swiper/modules";
+
+  const root = document.querySelector<HTMLElement>(
+    ".project_hero_testimonial_wrapper",
+  );
+  const slides = root?.querySelectorAll(
+    ".project_hero_testimonial_item_wrapper",
+  );
+
+  if (root && slides && slides.length > 1) {
+    new Swiper(root, {
+      modules: [Autoplay, Navigation],
+      loop: true,
+      autoplay: { delay: 4000 },
+      slidesPerView: 1,
+      wrapperClass: "project_hero_testimonial_list",
+      slideClass: "project_hero_testimonial_item_wrapper",
+      slideActiveClass: "is-active",
+      navigation: {
+        nextEl: ".project_hero_testimonial_arrow_wrapper.is-next",
+        prevEl: ".project_hero_testimonial_arrow_wrapper.is-prev",
+      },
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .project_hero_wrap {
+      z-index: 2;
+      grid-column-gap: 4rem;
+      grid-row-gap: 4rem;
+      flex-flow: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
+      display: flex;
+      position: relative;
+    }
+    .project_hero_content {
+      grid-column-gap: 2.25rem;
+      grid-row-gap: 2.25rem;
+      flex-flow: column;
+      grid-template-rows: auto;
+      grid-template-columns: 1fr;
+      grid-auto-columns: 1fr;
+      place-content: start;
+      place-items: start;
+      width: 100%;
+      max-width: 40rem;
+      margin-bottom: 5rem;
+      display: flex;
+      position: relative;
+    }
+    .project_hero_tools_list {
+      grid-column-gap: 1rem;
+      grid-row-gap: 1rem;
+      flex-flow: row;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+    }
+    .project_hero_tools_item {
+      flex: none;
+      width: 2rem;
+    }
+    .project_hero_tools_icon {
+      object-fit: contain;
+    }
+    .project_hero_button_wrapper {
+      grid-column-gap: 1rem;
+      grid-row-gap: 1rem;
+      pointer-events: auto;
+      display: flex;
+    }
+    .project_hero_testimonial_block {
+      grid-column-gap: 1.5rem;
+      grid-row-gap: 1.5rem;
+      pointer-events: auto;
+      flex-flow: column;
+      width: 100%;
+      max-width: 35rem;
+      display: flex;
+    }
+    .project_hero_testimonial_wrapper {
+      width: 100%;
+      height: 100%;
+      overflow: clip;
+    }
+    .project_hero_testimonial_list {
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+    .project_hero_testimonial_item_wrapper {
+      flex: none;
+      width: 100%;
+      max-width: 35rem;
+      height: auto;
+      padding-right: 1rem;
+    }
+    .project_hero_testimonial_item {
+      background-image: linear-gradient(#1e1e1e, #191919);
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      width: 100%;
+      height: 100%;
+      padding: 1.75rem;
+      display: flex;
+    }
+    .project_hero_testimonial_border {
+      background-image: linear-gradient(#ffffff1a 20%, #fff0);
+      width: 100%;
+      height: 100%;
+      padding: 1px;
+    }
+    .project_hero_testimonial_image_wrapper {
+      grid-column-gap: 1rem;
+      grid-row-gap: 1rem;
+      flex: none;
+      margin-top: auto;
+      display: flex;
+      overflow: hidden;
+    }
+    .project_hero_testimonial_image {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+    .project_hero_testimonial_text_wrapper {
+      margin-bottom: 2rem;
+    }
+    .project_hero_testimonial_info {
+      grid-column-gap: 0.25rem;
+      grid-row-gap: 0.25rem;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      display: flex;
+    }
+    .project_hero_testimonial_arrow_wrapper {
+      aspect-ratio: 1;
+      opacity: 0.36;
+      flex: none;
+      width: 2rem;
+    }
+    .project_hero_testimonial_arrow_wrapper:hover {
+      opacity: 1;
+    }
+    .project_hero_block {
+      grid-column-gap: 6rem;
+      grid-row-gap: 6rem;
+      justify-content: space-between;
+      align-self: center;
+      width: 100%;
+      max-width: 94rem;
+      display: flex;
+    }
+    .project_hero_mobile_gradient {
+      display: none;
+    }
+    .project_hero_content_top {
+      grid-column-gap: 1.5rem;
+      grid-row-gap: 1.5rem;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      display: flex;
+    }
+    .project_hero_image-wrap {
+      min-width: 35rem;
+      max-width: 40rem;
+      max-height: 26rem;
+    }
+    @media (width < 62rem) {
+      .project_hero_wrap {
+        flex-flow: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        height: auto;
+      }
+      .project_hero_content {
+        grid-column-gap: 1rem;
+        grid-row-gap: 1rem;
+        margin-bottom: 0;
+      }
+      .project_hero_testimonial_block {
+        max-width: 40rem;
+      }
+      .project_hero_testimonial_item_wrapper {
+        aspect-ratio: auto;
+        max-width: 40rem;
+      }
+      .project_hero_testimonial_item {
+        font-size: 0.8rem;
+      }
+      .project_hero_block {
+        grid-column-gap: 4rem;
+        grid-row-gap: 4rem;
+        flex-flow: column;
+        max-width: 42rem;
+        position: relative;
+      }
+      .project_hero_image-wrap {
+        width: 40rem;
+        display: none;
+      }
+    }
+    @media (width < 30rem) {
+      .project_hero_wrap {
+        justify-content: flex-end;
+        align-items: flex-start;
+        height: auto;
+      }
+      .project_hero_content {
+        grid-column-gap: 1rem;
+        grid-row-gap: 1rem;
+      }
+      .project_hero_testimonial_block {
+        max-width: none;
+      }
+      .project_hero_block {
+        z-index: 3;
+      }
+      .project_hero_mobile_gradient {
+        z-index: 2;
+        pointer-events: none;
+        background-image: linear-gradient(#0000, #141414e6 29%, #141414 56%);
+        width: 100vw;
+        height: 14rem;
+        padding: 0;
+        display: block;
+        position: fixed;
+        inset: 47vh 0% auto 0;
+      }
+      .project_hero_content_top {
+        grid-column-gap: 1rem;
+        grid-row-gap: 1rem;
+      }
+    }
+    .section_project_hero {
+      flex-flow: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-top: 7rem;
+      display: flex;
+      position: relative;
+      overflow: clip;
+    }
+    @media (width < 62rem) {
+      .section_project_hero {
+        padding-top: 6rem;
+      }
+    }
+    @media (width < 30rem) {
+      .section_project_hero {
+        background-color: var(--background);
+      }
+    }
+    .section_project_hero.pointer-events-auto {
+      pointer-events: auto;
+    }
+    .project_hero_container {
+      padding-block: var(--section-space-small);
+    }
+    .project_hero_wrap {
+      width: 100%;
+    }
+    .project_hero_visual {
+      object-fit: contain;
+    }
+    .project_hero_testimonial_quote {
+      font-size: 1.125rem;
+      @media (width < 62rem) {
+        font-size: 1rem;
+      }
+    }
+    .project_hero_testimonial_name {
+      font-size: var(--text-large);
+      font-weight: var(--primary-bold);
+    }
+    .project_hero_testimonial_meta {
+      color: var(--text-2);
+    }
+    .project_hero_tools_icon_wrapper {
+      width: 100%;
+    }
+    .project_hero_button_wrapper .is-icon {
+      gap: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,246 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Icon from "@/components/media/Icon.astro";
+import TestimonialCard from "@/components/item/TestimonialCard.astro";
+import Shine from "@/components/interactive/Shine.astro";
+import chevronLeft from "@/assets/icons/chevron-left.svg";
+import chevronRight from "@/assets/icons/chevron-right.svg";
+import Img from "@/components/media/Img.astro";
+import { getSiteSettings, imageSrc, type Testimonial } from "@/utils/sanity.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  testimonials: Testimonial[];
+  /** `about` swaps the heading for the quote icon. */
+  variant?: "home" | "about";
+}
+
+const { render = true, testimonials, variant = "home" } = Astro.props;
+const { testimonialIcon } = await getSiteSettings();
+---
+
+<Section
+  render={render && testimonials.length > 0}
+  class="section_testimonial"
+  gap="0"
+>
+  <div class="testimonial_wrap">
+    {
+      variant === "about" ? (
+        testimonialIcon && (
+          <div class="testimonial_icon_wrapper">
+            <Img
+              class="testimonial_icon"
+              src={imageSrc(testimonialIcon)}
+              width={testimonialIcon.width}
+              height={testimonialIcon.height}
+            />
+          </div>
+        )
+      ) : (
+        <div class="testimonial_heading_wrapper">
+          <Eyebrow tag="p">Testimonials</Eyebrow>
+          <Heading tag="h2" class="heading-accent">
+            Real clients.{" "}
+            <strong>
+              <br />
+              Real results.
+            </strong>
+          </Heading>
+        </div>
+      )
+    }
+    <div class="testimonial_content">
+      <div class="testimonial_wrapper">
+        <div class="testimonial_list">
+          {
+            testimonials.map((testimonial) => (
+              <TestimonialCard testimonial={testimonial} />
+            ))
+          }
+        </div>
+      </div>
+      <div class="testimonial_arrow_list">
+        <button
+          type="button"
+          class="testimonial_arrow_wrapper is-prev"
+          aria-label="Previous testimonial"
+        >
+          <Icon
+            class="testimonial_arrow"
+            src={chevronLeft}
+            variant="full-width"
+          />
+        </button>
+        <button
+          type="button"
+          class="testimonial_arrow_wrapper is-next"
+          aria-label="Next testimonial"
+        >
+          <Icon
+            class="testimonial_arrow"
+            src={chevronRight}
+            variant="full-width"
+          />
+        </button>
+      </div>
+    </div>
+  </div>
+  <Shine />
+</Section>
+
+<script>
+  import Swiper from "swiper";
+  import { Autoplay, Navigation } from "swiper/modules";
+
+  const root = document.querySelector<HTMLElement>(".testimonial_wrapper");
+
+  if (root) {
+    const slidesPerView = () => {
+      const width = window.innerWidth;
+      return width < 480 ? 1 : width < 991 ? 2 : 3;
+    };
+
+    new Swiper(root, {
+      modules: [Autoplay, Navigation],
+      loop: true,
+      autoplay: { delay: 4000 },
+      slidesPerView: slidesPerView(),
+      wrapperClass: "testimonial_list",
+      slideClass: "testimonial_item_wrapper",
+      slideActiveClass: "is-active",
+      navigation: {
+        nextEl: ".testimonial_arrow_wrapper.is-next",
+        prevEl: ".testimonial_arrow_wrapper.is-prev",
+      },
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .testimonial_heading_wrapper {
+      --_alignment: center;
+    }
+    .testimonial_wrap {
+      grid-column-gap: 4.5rem;
+      grid-row-gap: 4.5rem;
+      flex-flow: column;
+      display: flex;
+      position: relative;
+    }
+    .testimonial_heading_wrapper {
+      grid-column-gap: 1rem;
+      grid-row-gap: 1rem;
+      text-align: center;
+      flex-flow: column;
+      max-width: 25.0625rem;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+    }
+    .testimonial_content {
+      grid-column-gap: 3rem;
+      grid-row-gap: 3rem;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+    }
+    .testimonial_wrapper {
+      width: 100%;
+      overflow: hidden;
+    }
+    .testimonial_list {
+      flex-flow: row;
+      justify-content: flex-start;
+      align-items: stretch;
+      display: flex;
+    }
+    .testimonial_arrow {
+      flex: none;
+      justify-content: center;
+      align-items: center;
+      display: flex;
+    }
+    .testimonial_arrow_wrapper {
+      aspect-ratio: 1;
+      opacity: 0.36;
+      flex: none;
+      width: 2rem;
+      transition-duration: 0.3s;
+    }
+    .testimonial_arrow_wrapper:hover {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+    .testimonial_arrow_wrapper:active,
+    .testimonial_arrow_wrapper:focus,
+    .testimonial_arrow_wrapper:focus-visible,
+    .testimonial_arrow_wrapper[data-wf-focus-visible] {
+      opacity: 1;
+    }
+    @media (width < 62rem) {
+      .testimonial_wrap {
+        grid-column-gap: 3.5rem;
+        grid-row-gap: 3.5rem;
+      }
+      .testimonial_heading_wrapper {
+        max-width: 23rem;
+      }
+      .testimonial_arrow_wrapper:hover {
+        transform: none;
+      }
+    }
+    @media (width < 30rem) {
+      .testimonial_wrap {
+        grid-column-gap: 2.5rem;
+        grid-row-gap: 2.5rem;
+      }
+      .testimonial_heading_wrapper {
+        max-width: 17rem;
+      }
+      .testimonial_content {
+        justify-content: flex-start;
+        align-items: flex-start;
+      }
+      .testimonial_wrapper {
+        max-width: 24rem;
+        overflow: visible;
+      }
+    }
+    .testimonial_name.text-size-large {
+      font-weight: 700;
+    }
+    .section_testimonial {
+      z-index: 2;
+      background-color: var(--background);
+      position: relative;
+    }
+    .testimonial_wrap {
+      width: 100%;
+    }
+    .testimonial_icon_wrapper {
+      aspect-ratio: 102 / 75;
+      width: 100%;
+      max-width: 6.4rem;
+      margin-inline: auto;
+      @media (width < 62rem) {
+        max-width: 5rem;
+      }
+      @media (width < 30rem) {
+        max-width: 4rem;
+      }
+    }
+    .testimonial_icon {
+      object-fit: contain;
+    }
+    .testimonial_arrow_list {
+      display: flex;
+      gap: 1rem;
+    }
+  }
+</style>

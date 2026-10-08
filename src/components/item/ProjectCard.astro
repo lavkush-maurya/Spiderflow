@@ -1,0 +1,237 @@
+---
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
+import arrowUpRight from "@/assets/icons/arrow-up-right.svg";
+import { imageSrc, type ProjectSummary } from "@/utils/sanity.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  project: ProjectSummary;
+  /** Clamp the summary to two lines. */
+  clamp?: boolean;
+}
+
+const { render = true, project, clamp = false } = Astro.props;
+const href = `/projects/${project.slug}`;
+---
+
+{
+  render && (
+    <div class="projects_item" role="listitem">
+      <div class="projects_item_content">
+        <a
+          class="projects_item_image_wrapper"
+          href={href}
+          aria-label={project.title}
+        >
+          <Img
+            class="projects_item_image"
+            src={imageSrc(project.cardImage, 1200)}
+            width={project.cardImage.width}
+            height={project.cardImage.height}
+            alt=""
+          />
+        </a>
+        <div class="projects_item_info">
+          <a class="projects_item_heading_wrapper" href={href}>
+            <h3 class="projects_item_heading">{project.title}</h3>
+            <Icon
+              class="projects_item_icon"
+              src={arrowUpRight}
+              variant="full-width"
+            />
+          </a>
+          <div class="projects_item_para_wrapper">
+            <p class:list={["projects_item_para", clamp && "line-clamp-2"]}>
+              {project.summary}
+            </p>
+          </div>
+          <div class="projects_item_bottom_wrapper">
+            {project.videoUrl && (
+              <Button
+                element="link"
+                emphasis="secondary"
+                href={project.videoUrl}
+                target="_blank"
+                rel="noopener"
+              >
+                Video Overview
+              </Button>
+            )}
+            {project.tools?.length > 0 && (
+              <div class="projects_item_tools_wrapper">
+                <ul class="projects_item_tools_list">
+                  {project.tools.map((tool) => (
+                    <li class="projects_item_tools_item">
+                      <div class="projects_item_tools_image_wrapper">
+                        <Img
+                          class="projects_item_tools_image"
+                          src={imageSrc(tool.logo, 100)}
+                          width={tool.logo.width}
+                          height={tool.logo.height}
+                          alt={tool.name}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .projects_item_content {
+      background-image: linear-gradient(#212121, #222);
+      flex-flow: column;
+      height: 100%;
+      display: flex;
+    }
+    .projects_item_image_wrapper {
+      aspect-ratio: 614 / 389;
+      flex: 1;
+      width: 100%;
+      max-width: 38.375rem;
+      overflow: clip;
+    }
+    .projects_item_info {
+      grid-column-gap: 1.75rem;
+      grid-row-gap: 1.75rem;
+      flex-flow: column;
+      flex: 1;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 2.25rem;
+      display: flex;
+    }
+    .projects_item_heading_wrapper {
+      grid-column-gap: 1rem;
+      grid-row-gap: 1rem;
+      color: var(--brand-500);
+      flex-flow: row;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+    }
+    .projects_item_bottom_wrapper {
+      grid-column-gap: 3rem;
+      grid-row-gap: 3rem;
+      flex-flow: wrap;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: auto;
+      display: flex;
+    }
+    .projects_item_tools_image {
+      object-fit: contain;
+      width: auto;
+      max-width: none;
+    }
+    .projects_item_tools_image_wrapper {
+      flex: none;
+      width: 100%;
+      height: 100%;
+    }
+    .projects_item {
+      background-image: linear-gradient(0deg, #414141, #fff0);
+      padding: 0 1px;
+    }
+    .projects_item_tools_list {
+      grid-column-gap: 0.75rem;
+      grid-row-gap: 0.75rem;
+      flex-flow: row;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex;
+    }
+    .projects_item_tools_item {
+      aspect-ratio: 1;
+      flex: none;
+      height: 1.625rem;
+    }
+    @media (width < 62rem) {
+      .projects_item_image_wrapper {
+        aspect-ratio: 614 / 440;
+        flex: none;
+      }
+      .projects_item_info {
+        grid-column-gap: 1rem;
+        grid-row-gap: 1rem;
+        flex: 1;
+        padding: 1.5rem;
+      }
+      .projects_item_heading_wrapper {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .projects_item_bottom_wrapper {
+        grid-row-gap: 1.5rem;
+      }
+      .projects_item_tools_image {
+        width: 100%;
+      }
+      .projects_item_tools_item {
+        height: 1.3rem;
+      }
+    }
+    @media (width < 30rem) {
+      .projects_item_info {
+        padding: 1.25rem;
+      }
+      .projects_item_para_wrapper {
+        max-width: 17rem;
+      }
+    }
+    .projects_item_tools_wrapper {
+      display: flex;
+      flex-flow: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.875rem;
+      margin-left: auto;
+    }
+    .projects_item_tools_image {
+      height: 100%;
+    }
+    .projects_item_image {
+      height: 100%;
+    }
+    .projects_item_heading {
+      font-size: 2rem;
+      font-weight: var(--primary-bold);
+      line-height: 1.2;
+      @media (width < 62rem) {
+        display: inline;
+        font-size: 1.6rem;
+      }
+      @media (width < 30rem) {
+        font-size: 1.5rem;
+      }
+    }
+    .projects_item_heading_wrapper .projects_item_icon {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      margin-top: 0.35rem;
+      vertical-align: top;
+      @media (width < 62rem) {
+        display: inline-flex;
+      }
+    }
+    .projects_item_para {
+      color: var(--text-2);
+      font-size: 1rem;
+      @media (width < 62rem) {
+        font-size: 0.8rem;
+      }
+    }
+  }
+</style>

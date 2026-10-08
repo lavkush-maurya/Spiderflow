@@ -1,0 +1,107 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import SpiderWeb from "@/components/media/SpiderWeb.astro";
+import { formatLaunchDate, portableTextToHtml } from "@/utils/portableText.ts";
+import type { Project } from "@/utils/sanity.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  project: Project;
+}
+
+const { render = true, project } = Astro.props;
+const date = formatLaunchDate(project.launchDate);
+const body = portableTextToHtml(project.body);
+---
+
+<Section
+  render={render && Boolean(date || body)}
+  class="section_project_info"
+  width="large"
+  gap="0"
+>
+  <div class="project_info_wrap">
+    <div class="project_info_heading_wrapper">
+      <Eyebrow tag="p">Launch Date</Eyebrow>
+      <Heading tag="h3" class="project_info_date">{date}</Heading>
+    </div>
+    <div class="project_info_content">
+      <div class="project_info_text" set:html={body} />
+    </div>
+    <SpiderWeb variant="project-info" />
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .project_info_wrap {
+      grid-column-gap: 10rem;
+      grid-row-gap: 10rem;
+      justify-content: flex-start;
+      align-items: flex-start;
+      margin-bottom: -2rem;
+      display: flex;
+      position: relative;
+    }
+    .project_info_heading_wrapper {
+      grid-column-gap: 1rem;
+      grid-row-gap: 1rem;
+      flex-flow: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 24rem;
+      display: flex;
+    }
+    .project_info_content {
+      flex: 1;
+    }
+    @media (width < 62rem) {
+      .project_info_wrap {
+        grid-column-gap: 2rem;
+        grid-row-gap: 2rem;
+        flex-flow: column;
+        margin-bottom: -1rem;
+      }
+      .project_info_heading_wrapper {
+        width: auto;
+        max-width: none;
+      }
+    }
+    @media (width < 30rem) {
+      .project_info_wrap {
+        grid-column-gap: 2.5rem;
+        grid-row-gap: 2.5rem;
+      }
+    }
+    .section_project_info {
+      z-index: 2;
+      background-color: var(--background);
+      padding-top: 0;
+      padding-bottom: 0;
+      position: relative;
+      overflow: visible;
+    }
+    .section_project_info {
+      padding-block: 0;
+    }
+    .project_info_wrap {
+      width: 100%;
+      padding-block: var(--section-space-medium);
+    }
+    .project_info_date {
+      color: var(--brand-500);
+    }
+    .project_info_text p {
+      margin-bottom: 1.5rem;
+      font-size: var(--text-main);
+      line-height: var(--text-main-line-height);
+    }
+    .project_info_text > :last-child {
+      margin-bottom: 0;
+    }
+  }
+</style>

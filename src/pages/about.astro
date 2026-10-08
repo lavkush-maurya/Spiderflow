@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/section/PageHero.astro";
+import Values from "@/components/section/Values.astro";
+import Team from "@/components/section/Team.astro";
+import Testimonials from "@/components/section/Testimonials.astro";
+import { getTestimonials } from "@/utils/sanity.ts";
+
+const testimonials = await getTestimonials();
+---
+
+<Layout title="About">
+  <PageHero title="About Us." text={"\u200d"} />
+  <Values />
+  <Team />
+  <Testimonials testimonials={testimonials} variant="about" />
+</Layout>
